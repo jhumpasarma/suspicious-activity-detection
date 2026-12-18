@@ -1,0 +1,201 @@
+{
+  "split": {
+    "method": "chronological",
+    "train_rows": 700,
+    "validation_rows": 150,
+    "test_rows": 150,
+    "train_label_counts": {
+      "NORMAL": 480,
+      "SUSPICIOUS": 183,
+      "LEGITIMATE_EXCEPTION": 37
+    },
+    "validation_label_counts": {
+      "NORMAL": 110,
+      "SUSPICIOUS": 34,
+      "LEGITIMATE_EXCEPTION": 6
+    },
+    "test_label_counts": {
+      "NORMAL": 110,
+      "SUSPICIOUS": 33,
+      "LEGITIMATE_EXCEPTION": 7
+    }
+  },
+  "feature_columns": [
+    "event_count",
+    "duration_minutes",
+    "distinct_sessions",
+    "distinct_devices",
+    "distinct_locations",
+    "login_hour_mean",
+    "login_hour_std",
+    "weekend_event_share",
+    "failed_events_15m_max",
+    "events_previous_1h_max",
+    "userRole",
+    "deviceType",
+    "locationGroup",
+    "count_login_credentials_validated",
+    "count_login_failed",
+    "count_login_otp_sent",
+    "count_session_created",
+    "count_session_refreshed",
+    "count_session_logout",
+    "count_session_logout_all",
+    "count_outcome_failure",
+    "count_outcome_success",
+    "count_outcome_sent"
+  ],
+  "features_excluded": [
+    "scenario_label (target only)",
+    "scenario_type (evaluation metadata)",
+    "journeyId (grouping key)",
+    "keycloakUserId (identifier)",
+    "sessionId/deviceId raw IDs (identifier leakage risk)",
+    "eventReqId/correlationId/trace IDs"
+  ],
+  "isolation_forest": {
+    "threshold_from_training_95th_percentile": 0.6128059522981023,
+    "precision": 1.0,
+    "recall": 0.2727272727272727,
+    "f1": 0.42857142857142855,
+    "flagged": 9,
+    "test_rows": 150
+  },
+  "autoencoder": {
+    "threshold_from_training_95th_percentile": 0.08850206563587569,
+    "training_iterations": 249,
+    "precision": 0.5,
+    "recall": 0.15151515151515152,
+    "f1": 0.23255813953488372,
+    "flagged": 10,
+    "test_rows": 150
+  },
+  "xgboost_synthetic_label_experiment": {
+    "status": "trained",
+    "classes": [
+      "LEGITIMATE_EXCEPTION",
+      "NORMAL",
+      "SUSPICIOUS"
+    ],
+    "accuracy": 0.88,
+    "classification_report": {
+      "LEGITIMATE_EXCEPTION": {
+        "precision": 0.07692307692307693,
+        "recall": 0.14285714285714285,
+        "f1-score": 0.1,
+        "support": 7.0
+      },
+      "NORMAL": {
+        "precision": 0.9803921568627451,
+        "recall": 0.9090909090909091,
+        "f1-score": 0.9433962264150944,
+        "support": 110.0
+      },
+      "SUSPICIOUS": {
+        "precision": 0.8857142857142857,
+        "recall": 0.9393939393939394,
+        "f1-score": 0.9117647058823529,
+        "support": 33.0
+      },
+      "accuracy": 0.88,
+      "macro avg": {
+        "precision": 0.6476765065000359,
+        "recall": 0.6637806637806638,
+        "f1-score": 0.6517203107658158,
+        "support": 150.0
+      },
+      "weighted avg": {
+        "precision": 0.9174011348128995,
+        "recall": 0.88,
+        "f1-score": 0.8970788013318535,
+        "support": 150.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        1,
+        2,
+        4
+      ],
+      [
+        10,
+        100,
+        0
+      ],
+      [
+        2,
+        0,
+        31
+      ]
+    ],
+    "feature_importance_top15": [
+      [
+        "num__events_previous_1h_max",
+        0.24916860461235046
+      ],
+      [
+        "num__event_count",
+        0.14585095643997192
+      ],
+      [
+        "num__count_session_refreshed",
+        0.06565540283918381
+      ],
+      [
+        "num__count_outcome_success",
+        0.04656221717596054
+      ],
+      [
+        "num__login_hour_mean",
+        0.0464329794049263
+      ],
+      [
+        "num__distinct_sessions",
+        0.041023559868335724
+      ],
+      [
+        "cat__userRole_SELLER",
+        0.04082132503390312
+      ],
+      [
+        "num__login_hour_std",
+        0.04007028415799141
+      ],
+      [
+        "cat__locationGroup_SYN-HYDERABAD",
+        0.03769593685865402
+      ],
+      [
+        "cat__locationGroup_SYN-MUMBAI",
+        0.036505430936813354
+      ],
+      [
+        "num__count_session_logout",
+        0.0344393365085125
+      ],
+      [
+        "num__duration_minutes",
+        0.024455342441797256
+      ],
+      [
+        "cat__locationGroup_SYN-DELHI",
+        0.024166876450181007
+      ],
+      [
+        "cat__locationGroup_SYN-BENGALURU",
+        0.020860863849520683
+      ],
+      [
+        "cat__userRole_ADMIN",
+        0.020407499745488167
+      ]
+    ]
+  },
+  "limitations": [
+    "All labels are synthetic; supervised XGBoost metrics are not production evidence.",
+    "The test set is a chronological holdout, but small synthetic data can still produce unstable estimates.",
+    "Features aggregate complete journeys, so this is offline journey classification, not event-by-event real-time prediction.",
+    "Thresholds for unsupervised models use the 95th percentile of training anomaly/reconstruction scores; they are not tuned for operational alert capacity.",
+    "The supplied derived rolling fields are used as aggregate features and must be independently recomputed from event-time history for a final leakage audit."
+  ]
+}

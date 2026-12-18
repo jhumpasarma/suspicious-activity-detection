@@ -1,0 +1,80 @@
+{
+  "evaluation_scope": "Only journeys present in the ML chronological test predictions",
+  "rows_evaluated": 150,
+  "positive_class": "SUSPICIOUS",
+  "negative_classes": [
+    "NORMAL",
+    "LEGITIMATE_EXCEPTION"
+  ],
+  "hybrid_medium_or_high_vs_suspicious": {
+    "accuracy": 0.9333333333333333,
+    "precision": 0.96,
+    "recall": 0.7272727272727273,
+    "f1": 0.8275862068965517,
+    "confusion_matrix_labels": [
+      "NOT_SUSPICIOUS",
+      "SUSPICIOUS"
+    ],
+    "confusion_matrix": [
+      [
+        116,
+        1
+      ],
+      [
+        9,
+        24
+      ]
+    ],
+    "true_positive": 24,
+    "false_positive": 1,
+    "false_negative": 9,
+    "true_negative": 116
+  },
+  "rules_medium_or_high_vs_suspicious": {
+    "accuracy": 0.88,
+    "precision": 0.8571428571428571,
+    "recall": 0.5454545454545454,
+    "f1": 0.6666666666666666,
+    "confusion_matrix_labels": [
+      "NOT_SUSPICIOUS",
+      "SUSPICIOUS"
+    ],
+    "confusion_matrix": [
+      [
+        114,
+        3
+      ],
+      [
+        15,
+        18
+      ]
+    ],
+    "true_positive": 18,
+    "false_positive": 3,
+    "false_negative": 15,
+    "true_negative": 114
+  },
+  "hybrid_risk_band_by_label": {
+    "LEGITIMATE_EXCEPTION": {
+      "HIGH": 0,
+      "LOW": 6,
+      "MEDIUM": 1
+    },
+    "NORMAL": {
+      "HIGH": 0,
+      "LOW": 110,
+      "MEDIUM": 0
+    },
+    "SUSPICIOUS": {
+      "HIGH": 4,
+      "LOW": 9,
+      "MEDIUM": 20
+    }
+  },
+  "limitations": [
+    "scenario labels in this dataset are synthetic and are not verified incident ground truth.",
+    "Only the chronological ML test subset is evaluated; do not generalise metrics to all journeys.",
+    "MEDIUM/HIGH is treated as an alert for this diagnostic; operational alert policy may differ.",
+    "Risk weights and thresholds are provisional and have not been calibrated on real incidents."
+  ]
+}

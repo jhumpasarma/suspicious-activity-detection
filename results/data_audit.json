@@ -1,0 +1,103 @@
+{
+  "rows": 5985,
+  "columns": 43,
+  "date_min_utc": "2026-09-01 00:48:00+00:00",
+  "date_max_utc": "2026-10-30 15:38:00+00:00",
+  "distinct_users": 434,
+  "distinct_non_null_sessions": 900,
+  "session_id_null_rows": 2633,
+  "distinct_devices": 4,
+  "distinct_location_groups": 6,
+  "duplicate_full_rows": 0,
+  "duplicate_eventReqId": 0,
+  "event_counts": {
+    "SESSION_REFRESHED": 1552,
+    "LOGIN_CREDENTIALS_VALIDATED": 1459,
+    "LOGIN_OTP_SENT": 1074,
+    "SESSION_CREATED": 900,
+    "SESSION_LOGOUT": 853,
+    "LOGIN_FAILED": 100,
+    "SESSION_LOGOUT_ALL": 47
+  },
+  "outcome_counts": {
+    "SUCCESS": 4252,
+    "SENT": 1074,
+    "FAILURE": 659
+  },
+  "scenario_label_counts_event_level": {
+    "NORMAL": 3826,
+    "SUSPICIOUS": 1909,
+    "LEGITIMATE_EXCEPTION": 250
+  },
+  "scenario_label_counts_journey_level": {
+    "NORMAL": 700,
+    "SUSPICIOUS": 250,
+    "LEGITIMATE_EXCEPTION": 50
+  },
+  "scenario_type_counts": {
+    "routine_login": 3826,
+    "failed_credentials": 659,
+    "new_device_and_location": 375,
+    "frequent_refresh": 375,
+    "unusual_hour_session": 300,
+    "otp_after_failed_attempt": 200,
+    "approved_shift_work": 140,
+    "approved_travel": 110
+  },
+  "module_counts": {
+    "Login SSO": 5985
+  },
+  "missing_percent": {
+    "eventSequenceId": 0.0,
+    "eventReqId": 0.0,
+    "eventName": 0.0,
+    "eventDate": 0.0,
+    "moduleName": 0.0,
+    "compensatoryEventReqId": 100.0,
+    "eventConsDate": 0.0,
+    "channelId": 0.0,
+    "ipAddress": 0.0,
+    "userAgent": 0.0,
+    "correlationId": 0.0,
+    "deviceType": 0.0,
+    "deviceMake": 0.0,
+    "deviceModel": 0.0,
+    "acceptLanguage": 0.0,
+    "msId": 0.0,
+    "traceId": 0.0,
+    "spanId": 0.0,
+    "parentSpanId": 100.0,
+    "traceState": 100.0,
+    "userContext": 0.0,
+    "tenantContext": 0.0,
+    "marketContext": 0.0,
+    "accessTokenLength": 59.03,
+    "payloadChannelId": 0.0,
+    "keycloakUserId": 0.0,
+    "outcome": 0.0,
+    "refreshTokenLength": 74.07,
+    "sessionId": 43.99,
+    "userRole": 0.0,
+    "deviceId": 0.0,
+    "locationGroup": 0.0,
+    "loginHour": 0.0,
+    "dayOfWeek": 0.0,
+    "isWeekend": 0.0,
+    "scenario_label": 0.0,
+    "scenario_type": 0.0,
+    "journeyId": 0.0,
+    "failedEventsPrevious15m": 0.0,
+    "eventsPrevious1h": 0.0,
+    "isNewDevice": 0.0,
+    "isNewLocation": 0.0,
+    "loginHourDeviation": 0.0
+  },
+  "cautions": [
+    "Synthetic data only; results do not establish production detection accuracy.",
+    "scenario_label and scenario_type are evaluation metadata, not model inputs.",
+    "deviceId has only four distinct values; AUTH-002 needs special validation and is likely to be noisy.",
+    "locationGroup has six synthetic groups and is not latitude/longitude.",
+    "sessionId is null on a substantial portion of events; session lifecycle rules are conditional.",
+    "loginHourDeviation is a supplied derived feature and must be recomputed from past-only history for a leakage-safe final evaluation."
+  ]
+}

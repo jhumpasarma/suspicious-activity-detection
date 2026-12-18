@@ -1,0 +1,35 @@
+{
+  "scope": "Chronological test partition only; ML output contains 150 journeys",
+  "hybrid_formula": "0.60 * rule risk score + 15 * Isolation Forest flag + 10 * reconstruction flag + 15 * (XGBoost predicts SUSPICIOUS)",
+  "weights_are_provisional": true,
+  "journeys_scored": 150,
+  "risk_distribution": {
+    "LOW": 125,
+    "MEDIUM": 21,
+    "HIGH": 4
+  },
+  "mean_hybrid_score": 10.475,
+  "max_hybrid_score": 71.2,
+  "matched_rule_and_ml_journeys": 150,
+  "rule_only_journeys_not_scored": 850,
+  "note": "Do not treat these bands as calibrated fraud probabilities. Synthetic evaluation labels are excluded from the operational score.",
+  "evaluation_label_vs_hybrid_band": {
+    "LEGITIMATE_EXCEPTION": {
+      "HIGH": 0,
+      "LOW": 6,
+      "MEDIUM": 1
+    },
+    "NORMAL": {
+      "HIGH": 0,
+      "LOW": 110,
+      "MEDIUM": 0
+    },
+    "SUSPICIOUS": {
+      "HIGH": 4,
+      "LOW": 9,
+      "MEDIUM": 20
+    }
+  },
+  "suspicious_in_medium_or_high": 24,
+  "suspicious_total_in_test": 33
+}

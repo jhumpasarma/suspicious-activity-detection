@@ -1,0 +1,10 @@
+rule_signal,journeys_flagged
+multiple_accounts_one_device,321
+new_device,133
+unusual_login_time,132
+new_location,87
+unusual_iam_sequence,75
+failed_login_burst,74
+iam_event_frequency_spike,43
+incompatible_concurrent_sessions,2
+login_frequency_spike,0
